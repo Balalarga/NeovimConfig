@@ -6,13 +6,14 @@ return {
     opts = function()
         vim.keymap.set('n', '<C-b>', '<cmd>:CMakeBuild<cr>')
         vim.keymap.set('n', '<F5>', '<cmd>:CMakeRun<cr>')
+        vim.keymap.set('n', '<leader>ar', '<cmd>:CMakeRun<cr>')
 
         return {
             cmake_command = "cmake",         -- this is used to specify cmake command path
             ctest_command = "ctest",         -- this is used to specify ctest command path
             cmake_use_preset = true,
             cmake_regenerate_on_save = true, -- auto generate when save CMakeLists.txt
-            cmake_generate_options = { '-GNinja' },
+            cmake_generate_options = { '-GNinja', "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON" },
             cmake_build_options = {},        -- this will be passed when invoke `CMakeBuild`
             -- support macro expansion:
             --       ${kit}
@@ -119,7 +120,7 @@ return {
                         name = "Main Terminal",
                         prefix_name = "[CMakeTools]: ", -- This must be included and must be unique, otherwise the terminals will not work. Do not use a simple spacebar " ", or any generic name
                         split_direction = "horizontal", -- "horizontal", "vertical"
-                        split_size = 11,
+                        split_size = 5,
 
                         -- Window handling
                         single_terminal_per_instance = true,  -- Single viewport, multiple windows

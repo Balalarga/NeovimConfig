@@ -30,8 +30,8 @@ vim.keymap.set('n', '<Right>', '<cmd>:winc ><cr>')
 vim.keymap.set({ '' }, '<leader>h', '<cmd>:set hlsearch!<cr>', { desc = 'Toggle search highlighting' })
 vim.keymap.set({ '' }, '*', '<cmd>:set hlsearch<cr>*')
 vim.keymap.set({ '' }, '#', '<cmd>:set hlsearch<cr>#')
-vim.keymap.set({ '' }, 'n', 'nzz')
-vim.keymap.set({ '' }, 'N', 'Nzz')
+vim.keymap.set({ 'n', 'x' }, 'n', 'nzz', { desc = 'Next match, centered' })
+vim.keymap.set({ 'n', 'x' }, 'N', 'Nzz', { desc = 'Previous match, centered' })
 
 
 -- Diagnostic keymaps ([d / ]d are Neovim 0.11 defaults)

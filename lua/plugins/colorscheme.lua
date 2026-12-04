@@ -1,15 +1,26 @@
 return {
-    "catppuccin/nvim",
-    dependencies = {
-        "rose-pine/neovim",
-        "folke/tokyonight.nvim",
+    {
+        'catppuccin/nvim',
+        name = 'catppuccin',
+        lazy = false,
+        priority = 1000, -- load before other plugins so they pick up the final highlights
+        config = function()
+            vim.cmd.colorscheme('catppuccin-mocha')
+        end,
     },
-    config = function()
-        require('rose-pine').setup({
+    -- Alternatives: lazy loads them on `:colorscheme rose-pine` / `:colorscheme tokyonight`
+    {
+        'rose-pine/neovim',
+        name = 'rose-pine',
+        lazy = true,
+        opts = {
             styles = {
                 -- transparency = true,
-            }
-        })
-        vim.cmd([[colorscheme catppuccin-mocha]])
-    end,
+            },
+        },
+    },
+    {
+        'folke/tokyonight.nvim',
+        lazy = true,
+    },
 }

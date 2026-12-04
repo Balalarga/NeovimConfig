@@ -76,6 +76,8 @@ return {
                 end, { 'i', 's' }),
             },
             sources = {
+                -- Neovim API completion in Lua files; group 0 puts it above lua_ls
+                { name = 'lazydev', group_index = 0 },
                 { name = 'nvim_lsp' },
                 { name = 'luasnip' },
                 { name = 'path' },

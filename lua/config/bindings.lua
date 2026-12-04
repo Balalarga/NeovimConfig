@@ -8,9 +8,6 @@ vim.keymap.set('n', '<C-c>', '<cmd>:q<cr>')
 vim.keymap.set('v', 'K', ":m '<-2<CR>gv=gv")
 vim.keymap.set('v', 'J', ":m '>+1<CR>gv=gv")
 
-vim.keymap.set('', '<C-d>', '<C-d>zz')
-vim.keymap.set('', '<C-u>', '<C-u>zz')
-
 vim.keymap.set('', '<S-l>', '$')
 vim.keymap.set('', '<S-h>', '_')
 

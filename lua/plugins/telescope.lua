@@ -71,7 +71,7 @@ return { -- Fuzzy Finder (files, lsp, etc)
             })
         end, { desc = 'Fuzzy find in current buffer' })
 
-        vim.keymap.set('n', '<leader>s/', function()
+        vim.keymap.set('n', '<leader>f/', function()
             builtin.live_grep {
                 grep_open_files = true,
                 prompt_title = 'Live Grep in Open Files',

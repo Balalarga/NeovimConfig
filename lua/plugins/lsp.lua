@@ -1,8 +1,12 @@
-
-vim.keymap.set({ 'n', 'i', 'v' }, "<F4>", "<cmd> ClangdSwitchSourceHeader <CR>")
 vim.api.nvim_create_autocmd('LspAttach', {
     group = vim.api.nvim_create_augroup('kickstart-lsp-attach', { clear = true }),
     callback = function(event)
+        local attached = vim.lsp.get_client_by_id(event.data.client_id)
+        if attached and attached.name == 'clangd' then
+            vim.keymap.set({ 'n', 'i', 'v' }, '<F4>', '<cmd>LspClangdSwitchSourceHeader<CR>',
+                { buffer = event.buf, desc = 'LSP: Switch source/header' })
+        end
+
         -- NOTE: Remember that lua is a real programming language, and as such it is possible
         -- to define small helper and utility functions so you don't have to repeat yourself
         -- many times.

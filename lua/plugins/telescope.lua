@@ -3,7 +3,10 @@ return { -- Fuzzy Finder (files, lsp, etc)
     version = '*',
     dependencies = {
         'nvim-lua/plenary.nvim',
-        { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
+        {
+            'nvim-telescope/telescope-fzf-native.nvim',
+            build = 'cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release --target install',
+        },
     },
     config = function()
         require('telescope').setup{
@@ -43,6 +46,8 @@ return { -- Fuzzy Finder (files, lsp, etc)
                 },
             }
         }
+
+        pcall(require('telescope').load_extension, 'fzf')
 
         local builtin = require 'telescope.builtin'
         vim.keymap.set('n', '<leader>fh', builtin.help_tags, { desc = '[S]earch [H]elp' })

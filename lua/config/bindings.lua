@@ -18,7 +18,9 @@ vim.keymap.set({ 'n', 'v' }, '<C-d>', '<C-d>zz', { desc = 'Center cursor after m
 vim.keymap.set({ 'n', 'v' }, '<C-u>', '<C-u>zz', { desc = 'Center cursor after moving up half-page' })
 
 vim.keymap.set({ 'x' }, 'p', 'pgvy', { desc = 'Disable replace after put' })
-vim.keymap.set({ 'n', 'v' }, '<C-f>', ':%s/\\<<c-r><c-w>\\>/<c-r><c-w>/gI<left><left><left>', { desc = 'Replace' })
+vim.keymap.set('n', '<C-f>', ':%s/\\<<c-r><c-w>\\>/<c-r><c-w>/gI<left><left><left>', { desc = 'Replace word in file' })
+-- In visual mode ':' already inserts the '<,'> range, so replace only inside the selection
+vim.keymap.set('x', '<C-f>', ':s/\\<<c-r><c-w>\\>/<c-r><c-w>/gI<left><left><left>', { desc = 'Replace word in selection' })
 
 --vim.keymap.set({ 'n', 'v' }, '<A-j>', '3<C-e>3j', { desc = 'Move cursor down with screen' })
 --vim.keymap.set({ 'n', 'v' }, '<A-k>', '3<C-y>3k', { desc = 'Move cursor up with screen' })

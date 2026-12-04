@@ -37,10 +37,14 @@ vim.opt.clipboard = "unnamed"
 -- ^M line ending
 vim.opt.fileformats = "dos"
 
-if vim.fn.executable('pwsh') == 1 then
-  vim.o.shell = 'pwsh'
-elseif vim.fn.executable('powershell') == 1 then
-  vim.o.shell = 'powershell'
+-- PowerShell needs its own flags, otherwise :! and system() fail (see :h shell-powershell)
+local ps = vim.fn.executable('pwsh') == 1 and 'pwsh'
+    or vim.fn.executable('powershell') == 1 and 'powershell'
+if ps then
+    vim.o.shell = ps
+    vim.o.shellcmdflag = [[-NoLogo -NonInteractive -ExecutionPolicy RemoteSigned -Command [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();$PSDefaultParameterValues['Out-File:Encoding']='utf8';Remove-Alias -Force -ErrorAction SilentlyContinue tee;]]
+    vim.o.shellredir = [[2>&1 | %%{ "$_" } | Out-File %s; exit $LastExitCode]]
+    vim.o.shellpipe = [[2>&1 | %%{ "$_" } | tee %s; exit $LastExitCode]]
+    vim.o.shellquote = ''
+    vim.o.shellxquote = ''
 end
-
-vim.g.langmap = 'ФИСВУАПРШОЛДЬТЩЗЙКЫЕГМЦЧНЯ;ABCDEFGHIJKLMNOPQRSTUVWXYZ,фисвуапршолдьтщзйкыегмцчня;abcdefghijklmnopqrstuvwxyz'

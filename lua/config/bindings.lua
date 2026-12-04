@@ -37,12 +37,18 @@ vim.keymap.set({ '' }, 'n', 'nzz')
 vim.keymap.set({ '' }, 'N', 'Nzz')
 
 
--- Diagnostic keymaps
-vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, { desc = 'Go to previous [D]iagnostic message' })
-vim.keymap.set('n', ']d', vim.diagnostic.goto_next, { desc = 'Go to next [D]iagnostic message' })
+-- Diagnostic keymaps ([d / ]d are Neovim 0.11 defaults)
 vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float, { desc = 'Show diagnostic [E]rror messages' })
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
 
+
+-- Neovim 0.11 default LSP maps (grr, grn, gra, gri, grt) start with 'gr', which makes the
+-- custom 'gr' (Telescope references) wait 'timeoutlen'. Rename / code action live on
+-- <leader>r and <leader>ca instead.
+for _, lhs in ipairs({ 'grr', 'grn', 'gri', 'grt' }) do
+    pcall(vim.keymap.del, 'n', lhs)
+end
+pcall(vim.keymap.del, { 'n', 'x' }, 'gra')
 
 vim.keymap.set('t', '<C-c>', '<C-\\><C-n>')
 

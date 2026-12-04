@@ -18,10 +18,6 @@ return {
         },
         'saadparwaiz1/cmp_luasnip',
         'hrsh7th/cmp-nvim-lsp',
-        'hrsh7th/cmp-buffer',
-        'hrsh7th/cmp-path',
-        'hrsh7th/cmp-cmdline',
-        'hrsh7th/nvim-cmp',
         'hrsh7th/cmp-path',
     },
     config = function()
@@ -51,7 +47,8 @@ return {
                 -- Accept ([y]es) the completion.
                 --  This will auto-import if your LSP supports it.
                 --  This will expand snippets if the LSP sent a snippet.
-                ['<Enter>'] = cmp.mapping.confirm { select = true },
+                -- Enter accepts only an item picked with <C-n>/<C-p>, otherwise it is a plain newline
+                ['<Enter>'] = cmp.mapping.confirm { select = false },
                 ['<Tab>'] = cmp.mapping.confirm { select = true },
 
                 -- Manually trigger a completion from nvim-cmp.

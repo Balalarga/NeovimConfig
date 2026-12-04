@@ -1,5 +1,8 @@
 return {
     'nvim-treesitter/nvim-treesitter',
+    -- The repo's default branch is now 'main' (new API, no nvim-treesitter.configs);
+    -- this config is written for 'master'
+    branch = 'master',
     lazy = false,
     build = ':TSUpdate',
     config = function(_, opts)

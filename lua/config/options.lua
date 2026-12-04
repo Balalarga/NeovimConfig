@@ -34,8 +34,9 @@ vim.opt.cursorline = true
 -- Global buffer
 vim.opt.clipboard = "unnamed"
 
--- ^M line ending
-vim.opt.fileformats = "dos"
+-- Keep each file's own line endings: CRLF files stay CRLF, LF files stay LF.
+-- A ^M shown in a file means it has mixed endings; normalize it with :set ff=dos | w
+vim.opt.fileformats = "dos,unix"
 
 -- PowerShell needs its own flags, otherwise :! and system() fail (see :h shell-powershell)
 local ps = vim.fn.executable('pwsh') == 1 and 'pwsh'

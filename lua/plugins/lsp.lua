@@ -1,8 +1,10 @@
+local highlight_group = vim.api.nvim_create_augroup('lsp-highlight', { clear = true })
+
 vim.api.nvim_create_autocmd('LspAttach', {
     group = vim.api.nvim_create_augroup('kickstart-lsp-attach', { clear = true }),
     callback = function(event)
-        local attached = vim.lsp.get_client_by_id(event.data.client_id)
-        if attached and attached.name == 'clangd' then
+        local client = vim.lsp.get_client_by_id(event.data.client_id)
+        if client and client.name == 'clangd' then
             vim.keymap.set({ 'n', 'i', 'v' }, '<F4>', '<cmd>LspClangdSwitchSourceHeader<CR>',
                 { buffer = event.buf, desc = 'LSP: Switch source/header' })
         end
@@ -51,29 +53,27 @@ vim.api.nvim_create_autocmd('LspAttach', {
         -- or a suggestion from your LSP for this to activate.
         map('<leader>ca', vim.lsp.buf.code_action, '[C]ode [A]ction')
 
-        -- Opens a popup that displays documentation about the word under your cursor
-        --  See `:help K` for why this keymap
-        map('K', vim.lsp.buf.hover, 'Hover Documentation')
+        -- K (hover) and [d / ]d (diagnostics) are Neovim 0.11 defaults
 
         -- WARN: This is not Goto Definition, this is Goto Declaration.
         --  For example, in C this would take you to the header
         map('gD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
 
-        map('<leader>ne', vim.diagnostic.goto_next, 'Go to [N]ext [E]rror')
+        map('<leader>ne', function() vim.diagnostic.jump({ count = 1, float = true }) end, 'Go to [N]ext [E]rror')
 
-        -- The following two autocommands are used to highlight references of the
-        -- word under your cursor when your cursor rests there for a little while.
-        --    See `:help CursorHold` for information about when this is executed
-        --
-        -- When you move your cursor, the highlights will be cleared (the second autocommand).
-        local client = vim.lsp.get_client_by_id(event.data.client_id)
-        if client and client.server_capabilities.documentHighlightProvider then
+        -- Highlight references of the word under the cursor while it rests there,
+        -- clear them when the cursor moves. One set of autocmds per buffer, however
+        -- many clients attach or restart.
+        if client and client:supports_method('textDocument/documentHighlight', event.buf) then
+            vim.api.nvim_clear_autocmds({ group = highlight_group, buffer = event.buf })
             vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
+                group = highlight_group,
                 buffer = event.buf,
                 callback = vim.lsp.buf.document_highlight,
             })
 
             vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, {
+                group = highlight_group,
                 buffer = event.buf,
                 callback = vim.lsp.buf.clear_references,
             })
@@ -81,16 +81,25 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end,
 })
 
+vim.api.nvim_create_autocmd('LspDetach', {
+    group = vim.api.nvim_create_augroup('lsp-detach', { clear = true }),
+    callback = function(event)
+        vim.lsp.buf.clear_references()
+        vim.api.nvim_clear_autocmds({ group = highlight_group, buffer = event.buf })
+    end,
+})
+
 
 return {
+    'mason-org/mason-lspconfig.nvim',
     dependencies = {
         'neovim/nvim-lspconfig',
+        'hrsh7th/cmp-nvim-lsp',
         {
             'mason-org/mason.nvim',
             opts = {},
-        }
+        },
     },
-    'mason-org/mason-lspconfig.nvim',
     opts = {
         ensure_installed = {
             "lua_ls",
@@ -99,4 +108,11 @@ return {
             "zls",
         }
     },
+    config = function(_, opts)
+        -- Advertise nvim-cmp completion capabilities (snippets, resolve, ...) to every server
+        vim.lsp.config('*', {
+            capabilities = require('cmp_nvim_lsp').default_capabilities(),
+        })
+        require('mason-lspconfig').setup(opts)
+    end,
 }

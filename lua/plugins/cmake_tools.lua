@@ -19,10 +19,11 @@ return {
     opts = {
         -- support macro expansion: ${kit}, ${kitGenerator}, ${variant:xx}; relative to cwd
         cmake_build_directory = "Intermediate/${variant:buildType}",
-        -- Point clangd at the build directory's compile_commands.json instead of
-        -- soft-linking it into the project root
+        -- Copy compile_commands.json into the project root after every generate, where clangd
+        -- finds it. "soft_link" needs Windows Developer Mode for symlinks, and "lsp" only works
+        -- with lspconfig's legacy on_new_config hook, not with vim.lsp.config.
         cmake_compile_commands_options = {
-            action = "lsp",
+            action = "copy",
         },
         cmake_runner = {
             name = "terminal",

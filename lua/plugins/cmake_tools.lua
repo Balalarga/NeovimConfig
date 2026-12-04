@@ -8,12 +8,16 @@ return {
         vim.keymap.set('n', '<F5>', '<cmd>:CMakeRun<cr>')
         vim.keymap.set('n', '<leader>ar', '<cmd>:CMakeRun<cr>')
 
+        -- Default generator for projects without presets. Unlike -G in cmake_generate_options,
+        -- this does not override the generator a CMake preset sets.
+        vim.env.CMAKE_GENERATOR = "Ninja"
+
         return {
             cmake_command = "cmake",         -- this is used to specify cmake command path
             ctest_command = "ctest",         -- this is used to specify ctest command path
             cmake_use_preset = true,
             cmake_regenerate_on_save = true, -- auto generate when save CMakeLists.txt
-            cmake_generate_options = { '-GNinja', "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON" },
+            cmake_generate_options = { "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON" },
             cmake_build_options = {},        -- this will be passed when invoke `CMakeBuild`
             -- support macro expansion:
             --       ${kit}

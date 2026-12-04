@@ -33,8 +33,8 @@ require('lazy').setup({
 })
 
 -- Auto-update plugins in the background, at most once a day, after startup.
--- lazy-lock.json is tracked in git: roll a bad update back with :Lazy restore
--- after checking out the previous lockfile.
+-- lazy-lock.json is not tracked in git: a bad update is rolled back per plugin
+-- from the :Lazy log.
 vim.api.nvim_create_autocmd('User', {
     pattern = 'VeryLazy',
     once = true,

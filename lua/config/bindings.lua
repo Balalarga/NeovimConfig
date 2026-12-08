@@ -49,5 +49,5 @@ pcall(vim.keymap.del, { 'n', 'x' }, 'gra')
 
 vim.keymap.set('t', '<C-c>', '<C-\\><C-n>')
 
-vim.keymap.set('n', '<leader>x', ':.lua<CR>')
-vim.keymap.set('v', '<leader>x', ':lua<CR>')
+vim.keymap.set('n', '<leader>x', ':.lua<CR>', { desc = 'Run current line as Lua' })
+vim.keymap.set('v', '<leader>x', ':lua<CR>', { desc = 'Run selection as Lua' })

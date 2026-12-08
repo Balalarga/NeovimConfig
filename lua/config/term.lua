@@ -14,5 +14,6 @@ vim.keymap.set("n", "<leader>tj",
         vim.cmd.term()
         vim.cmd.wincmd("J")
         vim.api.nvim_win_set_height(0, 12)
-    end
+    end,
+    { desc = 'Open terminal at the bottom' }
 )

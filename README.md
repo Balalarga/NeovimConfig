@@ -4,7 +4,6 @@
 
 # Disabled plugins
 * togglterm
-* which_key 
 * overseer
 * cmake_tools
 * neoscroll_nvim
